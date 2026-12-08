@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e4ff">
+<title>ORÉLIA STUDIO | Order Form</title>
+<style>
+:root{--lav:#b8a8fa;--blue:#a8c9f4;--ink:#303044;--paper:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 14px 40px;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#e8e2ff 0,transparent 23%),radial-gradient(circle at 90% 85%,#dcecff 0,transparent 25%),linear-gradient(135deg,#f4f0ff,#fffdf5 48%,#f1edff);min-height:100vh}
+.page{max-width:760px;margin:auto;background:rgba(255,253,247,.88);border:1px solid #e8e0ff;border-radius:28px;padding:26px clamp(16px,4vw,38px);box-shadow:0 14px 40px #7c6ab51c;position:relative;overflow:hidden}
+.page:before,.page:after{content:"✦  ✧  ✿  ✧  ✦";position:absolute;color:#a99ae7;opacity:.55;font-size:20px;letter-spacing:10px;pointer-events:none}
+.page:before{top:18px;left:10px}.page:after{bottom:14px;right:10px}
+.brand{text-align:center;margin:8px 0 24px;position:relative}
+.brand-mark{font-size:13px;letter-spacing:7px;color:#7771b8;margin-bottom:7px}
+.brand h1{font-family:Georgia,serif;font-size:clamp(28px,6vw,42px);font-weight:500;letter-spacing:3px;margin:0;color:#547dbb}
+.brand p{font-style:italic;color:#8a80b6;margin:4px 0 0;font-size:15px}
+h2{text-align:center;color:#9483ee;font-family:Arial,sans-serif;font-size:clamp(24px,5vw,34px);margin:0 0 22px;font-weight:800;letter-spacing:1px}
+section{background:linear-gradient(110deg,#edf1ffdd,#f2edffdd);border-radius:22px;padding:22px 20px 20px;margin:24px 0;position:relative;border:1px solid #e8e5fa}
+.legend{display:inline-block;margin-top:-38px;margin-bottom:10px;background:linear-gradient(100deg,#9dbcf4,#b9a5f6);color:white;border-radius:30px;padding:9px 19px;font-size:18px;letter-spacing:.4px}
+.field{margin:13px 0}
+label{display:block;font-weight:bold;margin-bottom:7px;font-size:16px}
+input,textarea,select{width:100%;border:1px solid #c9c1ee;background:#fffefa;border-radius:12px;padding:12px 13px;font:16px Georgia,serif;color:#343044;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#8c9fe7;box-shadow:0 0 0 3px #b9a8f633}
+textarea{resize:vertical;min-height:92px}
+.choice-row{display:flex;gap:18px;flex-wrap:wrap}
+.choice{display:flex;align-items:center;gap:8px;font-weight:normal}
+.choice input{width:18px;height:18px;accent-color:#9c8be9}
+.hint{font:13px Arial,sans-serif;color:#77718e;margin-top:5px}
+button{width:100%;border:0;border-radius:16px;padding:16px 18px;background:linear-gradient(100deg,#87b6ec,#aa94ef);color:white;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 8px 18px #9c8be944}
+button:hover{filter:brightness(1.04)}
+.footer{text-align:center;margin:24px 0 2px}
+.thanks{font-style:italic;font-size:22px;color:#38334a;margin-bottom:18px}
+.contacts{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font:14px Arial,sans-serif}
+.contacts a{color:#5a5791;text-decoration:none}
+.small{text-align:center;font:12px Arial,sans-serif;color:#89839d;margin-top:18px}
+@media(min-width:600px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .field{margin:0}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="brand">
+    <div class="brand-mark">♡  O S  ♡</div>
+    <h1>ORÉLIA STUDIO</h1>
+    <p>Studio of little memories...</p>
+  </header>
+  <h2>ORDER FORM</h2>
+  <form id="orderForm">
+    <section>
+      <div class="legend">Customer Information ♡</div>
+      <div class="two">
+        <div class="field"><label for="name">Name *</label><input id="name" name="name" placeholder="Your full name" required></div>
+        <div class="field"><label for="phone">Contact Number *</label><input id="phone" name="phone" type="tel" placeholder="+673 ..." required></div>
+      </div>
+    </section>
+    <section>
+      <div class="legend">Order Details ♡</div>
+      <div class="two">
+        <div class="field"><label for="product">Product Name *</label><input id="product" name="product" placeholder="What would you like to order?" required></div>
+        <div class="field"><label for="quantity">Quantity *</label><input id="quantity" name="quantity" type="number" min="1" step="1" placeholder="e.g. 2" required></div>
+      </div>
+      <div class="field"><label for="colour">Colour Preference</label><input id="colour" name="colour" placeholder="Your preferred colours"></div>
+      <div class="field"><label for="custom">Customisation / Special Request</label><textarea id="custom" name="custom" placeholder="Write any special request here..."></textarea></div>
+      <div class="field"><label for="date">Required Collection Date *</label><input id="date" name="date" type="date" required></div>
+    </section>
+    <section>
+      <div class="legend">Collection &amp; Delivery ♡</div>
+      <div class="field"><label>Preferred Option *</label>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="delivery" value="Self Pickup" required> Self Pickup</label>
+          <label class="choice"><input type="radio" name="delivery" value="Delivery"> Delivery</label>
+        </div>
+      </div>
+      <div class="field"><label for="address">Delivery Address (if applicable)</label><textarea id="address" name="address" placeholder="Enter your delivery address if you selected delivery"></textarea></div>
+    </section>
+    <section>
+      <div class="legend">Payment Details ♡</div>
+      <div class="field"><label>Payment Method *</label>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="payment" value="Cash" required> Cash</label>
+          <label class="choice"><input type="radio" name="payment" value="Transfer"> Transfer</label>
+        </div>
+      </div>
+      <div class="field"><label for="amount">Amount</label><input id="amount" name="amount" placeholder="e.g. BND 10.00"></div>
+    </section>
+    <button type="submit">Send Order via WhatsApp ♡</button>
+    <p class="hint">Your WhatsApp will open with your order details ready to send. Please review the message before sending.</p>
+  </form>
+  <footer class="footer">
+    <div class="thanks">Thank you for choosing Orélia Studio ♡</div>
+    <div class="contacts">
+      <a href="https://wa.me/6738663373" target="_blank" rel="noopener">☏ +673 866 3373</a>
+      <span>Instagram: @orelia.studio_</span>
+      <span>TikTok: @orelia_studio</span>
+    </div>
+    <div class="small">Please place your order at least 2 weeks in advance.</div>
+  </footer>
+</main>
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const f = new FormData(this);
+  const get = key => (f.get(key) || 'Not specified').toString().trim() || 'Not specified';
+  const message = [
+    '♡ *ORÉLIA STUDIO — NEW ORDER* ♡',
+    '',
+    '*CUSTOMER INFORMATION*',
+    'Name: ' + get('name'),
+    'Contact Number: ' + get('phone'),
+    '',
+    '*ORDER DETAILS*',
+    'Product Name: ' + get('product'),
+    'Quantity: ' + get('quantity'),
+    'Colour Preference: ' + get('colour'),
+    'Customisation / Special Request: ' + get('custom'),
+    'Required Collection Date: ' + get('date'),
+    '',
+    '*COLLECTION & DELIVERY*',
+    'Preferred Option: ' + get('delivery'),
+    'Delivery Address: ' + get('address'),
+    '',
+    '*PAYMENT DETAILS*',
+    'Payment Method: ' + get('payment'),
+    'Amount: ' + get('amount'),
+    '',
+    'Thank you! ♡'
+  ].join('\n');
+  window.open('https://wa.me/6738663373?text=' + encodeURIComponent(message), '_blank');
+});
+</script>
+</body>
+</html>
